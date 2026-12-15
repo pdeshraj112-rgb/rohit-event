@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROHIT EVENT – DJ, Lighting, Wedding &amp; Stage Decoration in Prayagraj</title>
+<meta name="description" content="ROHIT EVENT in Prayagraj offers DJ sound, bass systems, lighting, wedding and stage decoration, tent house and baraat setup. Book on WhatsApp. Every budget welcome.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ROHIT EVENT – Making Every Celebration Extraordinary">
+<meta property="og:description" content="Professional sound, lighting and event decoration in Prayagraj. Plan your event around your budget.">
+<meta property="og:image" content="{{ og }}">
+<meta name="theme-color" content="#0b0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"ROHIT EVENT","description":"Event management: DJ sound, lighting, wedding and stage decoration, tent house, baraat setup.",
+"telephone":"{{ b.tel }}","email":"{{ b.email }}","founder":"{{ b.owner }}","url":"{{ request.url_root }}",
+"address":{"@type":"PostalAddress","streetAddress":"Noorpur Kamalanagar","addressLocality":"Prayagraj","addressRegion":"Uttar Pradesh","addressCountry":"IN"},
+"sameAs":["{{ b.instagram }}"],"hasMap":"{{ b.maps }}"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="ROHIT EVENT home"><span class="mark">R</span><span>ROHIT <b>EVENT</b></span></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-bars"></i></button>
+  <nav id="menu" class="menu" aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a>
+    <a href="#booking">Booking</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+    <a class="btn gold sm" href="#booking">Book Now</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="home" style="--hero:url('{{ hero }}')">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="kicker">Prayagraj’s sound, light &amp; decoration team</p>
+      <h1>Making Every Celebration Extraordinary</h1>
+      <p class="lead">Creating unforgettable memories with professional sound, lighting and event decoration.</p>
+      <div class="cta">
+        <a class="btn gold" href="#booking"><i class="fa-regular fa-calendar-check"></i> Book Your Event</a>
+        <a class="btn ghost" href="https://wa.me/{{ b.wa_number }}?text={{ 'Hello ROHIT EVENT, I would like to plan an event.'|urlencode }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Contact on WhatsApp</a>
+      </div>
+    </div>
+    <figure class="owner-card">
+      <div class="photo"><img src="{{ owner_photo }}" alt="Mr. Rohit Kumar Prajapati, Founder of ROHIT EVENT" width="400" height="480" data-fallback><span class="mono">RP</span></div>
+      <figcaption><strong>{{ b.owner }}</strong><span>{{ b.role }}</span><em>{{ b.years }} Years of Experience</em></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="photo tall"><img src="{{ owner_photo }}" alt="{{ b.owner }}, Founder &amp; Event Organizer" loading="lazy" data-fallback><span class="mono">RP</span></div>
+    <div>
+      <h2>Celebrations, arranged your way</h2>
+      <p>ROHIT EVENT brings celebrations to life with professional DJ sound, lighting, wedding decoration, stage setups, and complete event arrangements. With over 5 years of experience, we focus on creating memorable occasions according to every customer’s requirements and budget.</p>
+      <ul class="facts">
+        <li><b>{{ b.years }}</b> years of experience</li>
+        <li><b>Sound to stage</b> under one roof</li>
+        <li><b>Your budget</b> sets the plan</li>
+      </ul>
+      <p class="sign"><strong>{{ b.owner }}</strong><br>{{ b.role }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="services">
+  <div class="wrap">
+    <h2 class="c">Our services</h2>
+    <p class="sub c">Everything your event needs, from the first beat to the final decoration.</p>
+    <div class="cards">
+      {% for s in services %}
+      <article class="card">
+        <div class="img">{% if s.img %}<img src="{{ s.img }}" alt="{{ s.title }} by ROHIT EVENT" loading="lazy" width="800" height="600" data-fallback>{% endif %}<span class="ph"><i class="fa-solid {{ s.icon }}"></i></span></div>
+        <div class="body">
+          <h3>{{ s.title }}</h3><p>{{ s.text }}</p>
+          <a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/{{ b.wa_number }}?text={{ ('Hello ROHIT EVENT, I want to enquire about ' ~ s.title ~ '.')|urlencode }}"><i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec budget" id="budget">
+  <div class="wrap c">
+    <h2>Every Celebration Deserves to Be Special!</h2>
+    <p class="big">Big or small, every event matters. We arrange events according to your requirements and budget.</p>
+    <p>No fixed packages. Tell us what you have in mind and what you’d like to spend, and we’ll plan around it.</p>
+    <div class="cta mid">
+      <a class="btn gold" href="#booking" data-budget="discuss"><i class="fa-regular fa-comments"></i> Discuss Budget</a>
+      <a class="btn ghost dk" target="_blank" rel="noopener" href="https://wa.me/{{ b.wa_number }}?text={{ 'Hello ROHIT EVENT, my budget is ____ . Can you arrange my event?'|urlencode }}"><i class="fa-brands fa-whatsapp"></i> Send my custom budget</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="gallery">
+  <div class="wrap">
+    <h2 class="c">Gallery</h2>
+    <div class="tabs" role="tablist" aria-label="Gallery type">
+      <button role="tab" class="on" data-set="insp" aria-selected="true">Event Inspiration</button>
+      <button role="tab" data-set="work" aria-selected="false">Our Work</button>
+    </div>
+    <div id="insp">
+      <p class="sub c">Licensed stock photography to show the styles we can arrange. These are not photos of our past events.</p>
+      <div class="chips" id="chips">
+        <button class="on" data-cat="all">All</button>
+        {% for c in categories %}<button data-cat="{{ c }}">{{ c }}</button>{% endfor %}
+        <button data-cat="Event Inspiration">Event Inspiration</button>
+      </div>
+      <div class="masonry" id="grid">
+        {% for g in gallery %}
+        <button class="tile" data-cats='{{ (g.cats + ["Event Inspiration"])|tojson }}' data-full="{{ g.src }}" aria-label="Open photo: {{ g.alt }}">
+          <img src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy" data-fallback><span class="ph"><i class="fa-regular fa-image"></i></span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+    <div id="work" hidden>
+      <p class="sub c">Photos of our own setups and events.</p>
+      <div class="chips" id="workChips"></div>
+      <div class="masonry" id="workGrid"></div>
+      <div class="empty" id="workEmpty"><i class="fa-regular fa-images"></i><p>Photos from our own events will appear here soon.</p><a class="btn ghost sm" href="#contact">Ask us for recent work</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="booking">
+  <div class="wrap narrow">
+    <h2 class="c">Book your event</h2>
+    <p class="sub c">Fill in the details and WhatsApp opens with your message ready. Press Send there to confirm your enquiry.</p>
+    <form id="bookForm" class="form" novalidate>
+      <div class="row">
+        <label>Full name<input name="name" autocomplete="name" required><small class="err"></small></label>
+        <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" required><small class="err"></small></label>
+      </div>
+      <div class="row">
+        <label>Event type<select name="event_type" required><option value="">Select</option>{% for t in event_types %}<option>{{ t }}</option>{% endfor %}</select><small class="err"></small></label>
+        <label>Event date<input name="event_date" type="date" required><small class="err"></small></label>
+      </div>
+      <label>Venue / location<input name="venue" autocomplete="street-address" required><small class="err"></small></label>
+      <fieldset class="budgetbox"><legend>Budget</legend>
+        <div class="row">
+          <label>Your budget (₹)<input name="budget" id="budget" inputmode="numeric" placeholder="Enter any amount"><small class="err"></small></label>
+          <label class="check"><input type="checkbox" id="discuss"> Discuss Budget</label>
+        </div>
+        <p class="hint">Any budget is welcome. We plan around it.</p>
+      </fieldset>
+      <fieldset><legend>Services required</legend>
+        <div class="pills" id="svc">
+          {% for s in services %}<label><input type="checkbox" name="services" value="{{ s.title }}"><span>{{ s.title }}</span></label>{% endfor %}
+        </div><small class="err" data-for="services"></small>
+      </fieldset>
+      <label>Additional requirements<textarea name="details" rows="4" maxlength="1000" placeholder="Theme, guest count, timing, anything else"></textarea></label>
+      <button class="btn gold lg" type="submit"><i class="fa-brands fa-whatsapp"></i> Send Booking on WhatsApp</button>
+      <p class="hint c" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec dark" id="reviews">
+  <div class="wrap">
+    <h2 class="c">Customer reviews</h2>
+    <p class="sub c">Reviews are written by customers and shown as submitted. They aren’t edited by us.</p>
+    <div class="rev-grid">
+      <div id="revList" class="rev-list" aria-live="polite"></div>
+      <form id="revForm" class="form dk" novalidate>
+        <h3>Share your experience</h3>
+        <label>Your name<input name="name" maxlength="60" required></label>
+        <fieldset class="stars"><legend>Rating</legend>
+          {% for i in [5,4,3,2,1] %}<input type="radio" name="rating" id="r{{ i }}" value="{{ i }}"><label for="r{{ i }}" title="{{ i }} star{{ 's' if i>1 }}"><i class="fa-solid fa-star"></i></label>{% endfor %}
+        </fieldset>
+        <label>Your review<textarea name="text" rows="4" maxlength="600" required></textarea></label>
+        <button class="btn gold" type="submit">Submit review</button>
+        <p class="hint" id="revStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Visit or contact us</h2>
+      <address>
+        <p><i class="fa-solid fa-location-dot"></i> {{ b.address }}</p>
+        <p><i class="fa-solid fa-phone"></i> Phone: <a href="tel:{{ b.tel }}">{{ b.phone }}</a></p>
+        <p><i class="fa-brands fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/{{ b.wa_number }}" target="_blank" rel="noopener">{{ b.phone }}</a></p>
+        <p><i class="fa-regular fa-envelope"></i> <a href="mailto:{{ b.email }}">{{ b.email }}</a></p>
+        <p><i class="fa-brands fa-instagram"></i> <a href="{{ b.instagram }}" target="_blank" rel="noopener">@rohit_events_73</a></p>
+      </address>
+      <div class="cta">
+        <a class="btn gold sm" href="tel:{{ b.tel }}"><i class="fa-solid fa-phone"></i> Call</a>
+        <a class="btn gold sm" href="https://wa.me/{{ b.wa_number }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a class="btn gold sm" href="mailto:{{ b.email }}"><i class="fa-regular fa-envelope"></i> Email</a>
+        <a class="btn gold sm" href="{{ b.instagram }}" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a class="btn ghost dk sm" href="{{ b.maps }}" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Get Directions</a>
+      </div>
+    </div>
+    <div class="map"><iframe title="ROHIT EVENT location map" src="{{ b.maps_embed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><a class="brand" href="#home"><span class="mark">R</span><span>ROHIT <b>EVENT</b></span></a>
+      <p>Professional sound, lighting and decoration for weddings, parties and functions in Prayagraj.</p>
+      <p class="soc"><a href="{{ b.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://wa.me/{{ b.wa_number }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></p></div>
+    <div><h4>Quick links</h4><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#booking">Booking</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+    <div><h4>Services</h4>{% for s in services[:6] %}<a href="#services">{{ s.title }}</a>{% endfor %}</div>
+    <div><h4>Contact</h4><a href="tel:{{ b.tel }}">{{ b.phone }}</a><a href="mailto:{{ b.email }}">{{ b.email }}</a><span>{{ b.address }}</span></div>
+  </div>
+  <div class="wrap copy"><span>© <span id="yr">2026</span> ROHIT EVENT. All rights reserved.</span><span>Website Designed by WEBNEXA</span></div>
+</footer>
+
+<a class="fab" href="https://wa.me/{{ b.wa_number }}?text={{ 'Hello ROHIT EVENT, I need information about your event services.'|urlencode }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<dialog id="lb" aria-label="Photo viewer">
+  <button class="x" id="lbX" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <button class="nv p" id="lbP" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+  <img id="lbImg" alt="">
+  <button class="nv n" id="lbN" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+</dialog>
+<script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>
